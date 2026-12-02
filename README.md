@@ -6,8 +6,8 @@ reveals, radio groups, conditional content, hover hints, print/screen-only conte
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.txt)
 [![User Manual](https://img.shields.io/badge/manuel-fr.pdf-teal)][french manual]
 [![User Manual](https://img.shields.io/badge/manual-en.pdf-purple)][english manual]
-[![OCGStudio](https://img.shields.io/badge/application-exe-teal)](assets/OCGStudio.exe)
-[![OCGStudio](https://img.shields.io/badge/application-exe-purple)](assets/OCGStudio_en.exe)
+[![OCGStudio](https://img.shields.io/badge/application-exe-teal)](https://github.com/Akilon27/millefeuille/releases/download/v0.1.0/OCGStudio.exe)
+[![OCGStudio](https://img.shields.io/badge/application-exe-purple)](https://github.com/Akilon27/millefeuille/releases/download/v0.1.0/OCGStudio_en.exe)
 [![User Manual](https://img.shields.io/badge/postprocesseur-ocgpp.py-teal?logo=python)][french postprocesseur]
 [![User Manual](https://img.shields.io/badge/postprocessor-ocgpp_en.py-purple?logo=python)][english postprocessor]
 
