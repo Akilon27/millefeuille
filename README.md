@@ -14,8 +14,8 @@ reveals, radio groups, conditional content, hover hints, print/screen-only conte
 ### Live demos & Ready-to-open PDFs
 
 * **[Interactive Web Playground (html imitation)](https://akilon27.github.io/millefeuille/index.html)** : Test every function (`gap`, `ocg-stepper`, `ocg-cycle`, `ocg-when`, `ocg-hover`, `ocg-canvas`, `ocg-switch`, `ocg-sort-table`…) directly in your browser alongside a simulated Acrobat Layers panel and Print Preview mode (source file: [`index.html`](index.html)).
-* **[Interactive PDF Demo (`demo.pdf`)](demo.pdf)** : A compiled and post-processed PDF showcasing a few possibilities (open in Acrobat Reader, Foxit, or Firefox).
-* **[Examples in English (`examples.pdf`)](examples.pdf)** & **[Exemples en français (`exemples.pdf`)](exemples.pdf)** : Complete ready-to-test PDF compilations covering all features and layouts in both languages.
+* **[Interactive PDF Demo (`demo.pdf`)](assets/demo.pdf)** : A compiled and post-processed PDF showcasing a few possibilities (open in Acrobat Reader, Foxit, or Firefox).
+* **[Examples in English (`examples.pdf`)](assets/examples.pdf)** & **[Exemples en français (`exemples.pdf`)](assets/exemples.pdf)** : Complete ready-to-test PDF compilations covering all features and layouts in both languages.
 
 ---
 
