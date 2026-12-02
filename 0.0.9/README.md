@@ -1,15 +1,14 @@
 # millefeuille — PDF layers (OCG) for Typst
 
-Real PDF layers (*optional content groups*) for [Typst](https://typst.app), with the interactive features you know from LaTeX's `ocgx2` or `ocg-p`: clickable answers, show/hide buttons, step-by-step
-reveals, radio groups, conditional content, hover hints, print/screen-only content (like with `hyperref`), and student / answer-key versions of the same document. This package has been made with a lot of help from AI (mostly Claude and Gemini).
+Real PDF layers (*optional content groups*) for [Typst](https://typst.app), with the interactive features
+you know from LaTeX's `ocgx2`, `animate` or `ocg-p`: clickable answers, show/hide buttons, step-by-step
+reveals, radio groups, conditional content, hover hints, print/screen-only content, and
+student / answer-key versions of the same document. This package has been made with a lot of help from
+AI (mostly Claude and Gemini).
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.txt)
 [![User Manual](https://img.shields.io/badge/manuel-fr.pdf-teal)][french manual]
 [![User Manual](https://img.shields.io/badge/manual-en.pdf-purple)][english manual]
-[![OCGStudio](https://img.shields.io/badge/application-exe-teal)](assets/OCGStudio.exe)
-[![OCGStudio](https://img.shields.io/badge/application-exe-purple)](assets/OCGStudio_en.exe)
-[![User Manual](https://img.shields.io/badge/postprocesseur_python-ocgpp.py-teal?logo=python)][french postprocesseur]
-[![User Manual](https://img.shields.io/badge/postprocessor_python-ocgpp_en.py-purple?logo=python)][english postprocessor]
 
 ### Live demos & Ready-to-open PDFs
 
@@ -21,17 +20,21 @@ reveals, radio groups, conditional content, hover hints, print/screen-only conte
 
 Typst cannot write layers on its own, so the system works in two stages:
 
-1. **Typst** — the functions of this package mark the content that goes into a layer and the zones that act as buttons (invisible markers made with `pdf.artifact` and special links).
-2. **Post-processing** — a small Python script, `ocgpp.py` (French messages) or `ocgpp_en.py` (English messages) (built on [PyMuPDF](https://pymupdf.readthedocs.io)), turns every marker into a real layer and every link into a PDF action. A small windows application can also be used without installing Python : OCGStudio (with english, french, german or spanish interface).
+1. **Typst** — the functions of this package mark the content that goes into a layer and the zones that
+   act as buttons (invisible markers made with `pdf.artifact` and special links).
+2. **Post-processing** — a small Python script, `ocgpp.py` (French messages) or `ocgpp_en.py` (English messages) (built on
+   [PyMuPDF](https://pymupdf.readthedocs.io)), turns every marker into a real layer and every link into a
+   PDF action. A small windows application can also be used without installing Python.
 
 **Warning** : The script may break some accessibility artifacts not made by the package (kind: "watermark" or "page") but should leave the rest unchanged (unless you use the `--untag` option for a lighter/non accessible pdf). Be sure to verify it if your document need to meet accessibility requirements! The central function `ocg-layer` also allows to change kind: "watermark" by something else but I chose "watermark" and "page" to, hopefully, not break them.
 
 ```
 typst compile doc.typ doc.pdf
-python ocgpp_en.py doc.pdf doc-ocg.pdf // ou avec ocgpp.py pour de messages en français
+python ocgpp_en.py doc.pdf doc-ocg.pdf
 ```
 
-Open `doc-ocg.pdf` in Acrobat Reader (or Foxit / Firefox for most features): the buttons work and the Layers panel lists your layers.
+Open `doc-ocg.pdf` in Acrobat Reader (or Foxit / Firefox for most features): the buttons work and the
+Layers panel lists your layers.
 
 > **Note.** The Typst package alone only produces the markers. The interactive PDF is the output of the
 > post-processing step. The script is available in the [repository](https://github.com/Akilon27/millefeuille).
@@ -58,13 +61,17 @@ The dots after the `=` are clickable and reveal the answer; the button toggles t
 
 Three ideas are enough to start:
 
-- A **layer** is content that can be shown or hidden. It has a **name**; all the content with the same name is the *same* layer, wherever it is in the document.
-- A **zone** is ordinary Typst content wrapped by a button function (`ocg-zone`, `ocg-cycle`, `ocg-stepper`…). A click acts on one or several layers.
+- A **layer** is content that can be shown or hidden. It has a **name**; all the content with the same
+  name is the *same* layer, wherever it is in the document.
+- A **zone** is ordinary Typst content wrapped by a button function (`ocg-zone`, `ocg-cycle`,
+  `ocg-stepper`…). A click acts on one or several layers.
 - A layer **reserves its space**: when hidden, it leaves a blank (with most functions). Put it in a `box` or a `block` of the size you want.
 
 ## Languages
 
-The package exposes its functions through two modules with identical contents: `ocgen` (English comments, error messages and default button labels) and `ocgfr` (the same in French). The PDF annotations (`annot-note`, `annot-highlight`, `annot-attach`) have the same two versions, in the `annoten` and `annotfr` modules.
+The package exposes its functions through two modules with identical contents: `ocgen` (English comments,
+error messages and default button labels) and `ocgfr` (the same in French). The PDF annotations
+(`annot-note`, `annot-highlight`, `annot-attach`) have the same two versions, `annoten` and `annotfr`.
 
 ```typ
 #import "@preview/millefeuille:0.1.0": ocgfr, annotfr
@@ -85,14 +92,17 @@ All the examples assume the import below (see [Languages](#languages)) and a sma
 
 ### 1. A worksheet with hidden answers (and overlay solutions)
 
-`gap` reserves the space of a short answer (clickable dots), `gapinline` writes a longer answer in the flow of the line (it can wrap onto the next line), and `correction-ocg` / `correction-flow` hide a whole block (`correction-flow` can be split by a page break).
+`gap` reserves the space of a short answer (clickable dots), `gapinline` writes a longer answer in the
+flow of the line (it can wrap onto the next line), and `correction-ocg` / `correction-flow` hide a whole
+block (`correction-flow` can be split by a page break).
 
 ```typ
 = Worksheet
 
 + $12 + 7 =$ #gap[$19$]
 + The derivative of $x^2$ is #gapinline[$2x$].
-+ In a triangle, the sum of the angles is #gapinline[$180°$, whatever the shape of the triangle, provided we work in a Euclidean plane].
++ In a triangle, the sum of the angles is #gapinline[$180°$, whatever the shape of the triangle,
+  provided we work in a Euclidean plane].
 + Solve $3x - 5 = 2x + 4$.
   #correction-flow[
     *Solution.* $3x - 2x = 4 + 5$, so $x = 9$.
@@ -132,7 +142,8 @@ Compute $integral_0^1 x^2 dif x$.
 #ocg-zone-all(mode: "toggle", btn[Invert])
 ```
 
-Without `names`, the action targets every layer of the document (or of the current scope). Pass `names: ("a", "b")` to target only some of them.
+Without `names`, the action targets every layer of the document (or of the current scope). Pass
+`names: ("a", "b")` to target only some of them.
 
 ### 3. A worked solution revealed step by step
 
@@ -150,7 +161,8 @@ Numbered steps, Beamer / Touying style: attach content to step *numbers*, withou
 // Animated svg in the next part
 ```
 
-`ocg-uncover` shows content *from* a step on; `ocg-only` shows it at that step only; ranges such as `"2-3"`, `"2-"` or `("1-1", "4-")` are accepted.
+`ocg-uncover` shows content *from* a step on; `ocg-only` shows it at that step only; ranges such as
+`"2-3"`, `"2-"` or `("1-1", "4-")` are accepted.
 
 ### 4. Your own layers and a stepper
 
@@ -169,7 +181,8 @@ When you want to name layers yourself:
 ```
 
 
-`ocg-stepper` provides *Reset*, *Previous* and *Next step* buttons. Use `mode: "replace"` so that each step replaces the previous one, and `loop: false` to stop at the last step. You can also jump directly to a given step with `ocg-goto(("a", "b", "c"), 2, btn[First 2])` or build custom trigger areas with `ocg-step-zone`.
+`ocg-stepper` provides *Reset*, *Previous* and *Next step* buttons. Use `mode: "replace"` so that each
+step replaces the previous one, and `loop: false` to stop at the last step. You can also jump directly to a given step with `ocg-goto(("a", "b", "c"), 2, btn[First 2])` or build custom trigger areas with `ocg-step-zone`.
 
 ### 5. Radio groups & cycling switch (`ocg-cycle`, `ocg-switch`): a multiple-choice question
 
@@ -186,11 +199,12 @@ When you want to name layers yourself:
 #feedback("q1-d", text(red)[No: $33 = 3 times 11$.])
 ```
 
-`ocg-cycle` shows the layer it names and explicitly hides the other members of the group; the group is created on the fly. `ocg-radio(…, group: …)` declares a group in advance.
+`ocg-cycle` shows the layer it names and explicitly hides the other members of the group; the group is
+created on the fly. `ocg-radio(…, group: …)` declares a group in advance.
 
 When you want to cycle through several alternative contents by clicking directly on the block itself (reserving the maximum bounding box of all variants), use `ocg-switch` — for example for bilingual blocks or external packages like `lilaq` that do not yet have a dedicated wrapper:
 
-```typ
+```
 // Bilingual EN / FR switch
 #ocg-switch(
   [English: Click to switch to French.],
@@ -233,7 +247,8 @@ When you want to cycle through several alternative contents by clicking directly
 #hover-phrase(mode: "hide")[Hover over each word to hide it.]
 ```
 
-The hint is shown *as long as* the mouse is over the zone (`mode: "hide"` does the opposite). Hover only works in Acrobat and Foxit from my tests.
+The hint is shown *as long as* the mouse is over the zone (`mode: "hide"` does the opposite). Hover only
+works in Acrobat and Foxit from my tests.
 
 ### 8. Figures with layers (CeTZ)
 
@@ -277,7 +292,8 @@ For any other kind of figure that can be "hidden" without changing its size, use
 
 ### 10. "Child" layers
 
-Typst cannot write a layer inside another one, so layers are written side by side and `parent:` declares that a layer only appears if its parent does too. In the Layers panel they are filed under the parent.
+Typst cannot write a layer inside another one, so layers are written side by side and `parent:` declares
+that a layer only appears if its parent does too. In the Layers panel they are filed under the parent.
 
 ```typ
 #box(width: 100%, height: 2.3cm, {
@@ -290,7 +306,8 @@ Typst cannot write a layer inside another one, so layers are written side by sid
 #ocg-zone("frame", btn[frame]) #ocg-zone("details", btn[details])
 ```
 
-Hide "frame" and both "details" and "caption" disappear. In figures (`ocg-canvas` or `ocg-fletcher`), use `parents: (area: "altitude", formula: "area")`.
+Hide "frame" and both "details" and "caption" disappear. In figures (`ocg-canvas` or `ocg-fletcher`), use
+`parents: (area: "altitude", formula: "area")`.
 
 ### 11. Gaps in code blocks
 
@@ -320,7 +337,8 @@ or process every code block of a section automatically, with one shared layer:
 
 ### 12. Printing, display and export
 
-Three parameters, available on every layer function, control what happens when the PDF is printed, displayed or exported (values: `"ifvisible"` by default, `"always"`, `"never"`):
+Three parameters, available on every layer function, control what happens when the PDF is printed,
+displayed or exported (values: `"ifvisible"` by default, `"always"`, `"never"`):
 
 ```typ
 // An answer that must never end up on paper
@@ -363,7 +381,8 @@ A macro that uses the same layer names every time can be reused safely with `ocg
 #ocg-scope("ex2", exercise("Exercise 2"))
 ```
 
-Post-process with `--scope explicit` (or `--scope page`, where every page is a scope of its own) and each exercise is independent. Without the option, scopes are ignored.
+Post-process with `--scope explicit` (or `--scope page`, where every page is a scope of its own) and
+each exercise is independent. Without the option, scopes are ignored.
 
 ### 15. Student and answer-key versions from one source
 
@@ -376,7 +395,7 @@ python ocgpp_en.py doc.pdf doc-ocg.pdf
 # student version: the answers are really removed from the file
 python ocgpp_en.py doc.pdf student.pdf --strip "gap-*,correction-*,sol"
 
-# answer-key version: the answers become normal, permanently visible content 
+# answer-key version: the answers become normal, permanently visible content
 python ocgpp_en.py doc.pdf answers.pdf --reveal "gap-*,correction-*,sol"
 
 # fully static PDF that works in every reader
@@ -465,22 +484,28 @@ The manual covers every parameter, the post-processor options, and the troublesh
 | Hover | yes | yes | no | no |
 | Layers panel | yes | with `--layers-panel` | yes | no (pdf24, Evince: yes) |
 
-Chrome and Edge ignore buttons, so for an audience that may use them, distribute a static version (`--strip all` or `--reveal all`). **When printing from Chrome or Edge, hidden layers are printed too** unless they carry `printocg: "never"` (or the file was post-processed with `--print-off`). Use `--strip` for a guarantee. The repository contains `ocg_compat_test_en.py` (and `ocg_compat_test.py`, with French texts), which generates a test PDF to check your own readers.
+Chrome and Edge ignore buttons, so for an audience that may use them, distribute a static version
+(`--strip all` or `--reveal all`). **When printing from Chrome or Edge, hidden layers are printed too**
+unless they carry `printocg: "never"` (or the file was post-processed with `--print-off`). Use `--strip`
+for a guarantee. The repository contains `ocg_compat_test_en.py` (and `ocg_compat_test.py`, with French texts), which
+generates a test PDF to check your own readers.
 
 ## Limitations
 
-- Annotations (`annot-*`) and breakable links (`ocg-link-inline`) are not covered yet by the compatibility test PDF: check them in your own readers.
-- A layer cannot contain another layer (use `parent:`); layers must not be placed in `page(background: …)`; `pdf.artifact(kind: "page")` must not be used elsewhere in the document.
-- `gap`, `correction-ocg` and `ocg-link` are not split across lines or pages; use `gapinline` and `correction-flow` and `ocg-link-inline` for text that has to flow.
+- Annotations (`annot-*`) and breakable links (`ocg-link-inline`) are not covered yet by the compatibility test PDF:
+  check them in your own readers.
+- A layer cannot contain another layer (use `parent:`); layers must not be placed in
+  `page(background: …)`; `pdf.artifact(kind: "page")` must not be used elsewhere in the document.
+- `gap`, `correction-ocg` and `ocg-link` are not split across lines or pages; use `gapinline` and
+  `correction-flow` and `ocg-link-inline` for text that has to flow.
 - The compiled PDF must carry accessibility tags (this is what makes `pdf.artifact` markers appear).
   The post-processor option `--untag` can remove the tags afterwards to make the file lighter (but not accessible anymore).
-- Usage states (`printocg`, `viewocg`, `exportocg`) are applied differently by each reader; `"never"` is the most widely respected.
+- Usage states (`printocg`, `viewocg`, `exportocg`) are applied differently by each reader; `"never"` is
+  the most widely respected.
 
 ## License
 
 `MIT`
 
-[french manual]: assets/manuel.pdf
-[english manual]: assets/manual.pdf
-[french postprocesseur]: assets/ocgpp.pdf
-[english postprocessor]: assets/ocgpp_en.pdf
+[french manual]: Exemples/manuel.pdf
+[english manual]: Exemples/manual.pdf
