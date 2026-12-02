@@ -8,8 +8,8 @@ reveals, radio groups, conditional content, hover hints, print/screen-only conte
 [![User Manual](https://img.shields.io/badge/manual-en.pdf-purple)][english manual]
 [![OCGStudio](https://img.shields.io/badge/application-exe-teal)](assets/OCGStudio.exe)
 [![OCGStudio](https://img.shields.io/badge/application-exe-purple)](assets/OCGStudio_en.exe)
-[![User Manual](https://img.shields.io/badge/postprocesseur_python-ocgpp.py-teal?logo=python)][french postprocesseur]
-[![User Manual](https://img.shields.io/badge/postprocessor_python-ocgpp_en.py-purple?logo=python)][english postprocessor]
+[![User Manual](https://img.shields.io/badge/postprocesseur-ocgpp.py-teal?logo=python)][french postprocesseur]
+[![User Manual](https://img.shields.io/badge/postprocessor-ocgpp_en.py-purple?logo=python)][english postprocessor]
 
 ### Live demos & Ready-to-open PDFs
 
@@ -482,5 +482,5 @@ Chrome and Edge ignore buttons, so for an audience that may use them, distribute
 
 [french manual]: assets/manuel.pdf
 [english manual]: assets/manual.pdf
-[french postprocesseur]: assets/ocgpp.pdf
-[english postprocessor]: assets/ocgpp_en.pdf
+[french postprocesseur]: assets/ocgpp.py
+[english postprocessor]: assets/ocgpp_en.py
