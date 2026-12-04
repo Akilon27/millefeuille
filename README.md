@@ -114,7 +114,7 @@ Style the cue that remains (with `c`) when an answer is hidden with any Typst st
 
 With `overlay: true`, `correction-ocg` renders on top of the following content in the document flow when active (without shifting the layout). Register `render-correction-overlays()` in `page(foreground: ...)`:
 
-```
+```typ
 #set page(foreground: render-correction-overlays())
 
 Compute $integral_0^1 x^2 dif x$.
@@ -392,7 +392,7 @@ Only `--strip` guarantees that the answers are not in the file.
 
 Content inside `hide` (which Touying uses for `#pause`, `#uncover` and `#alternatives`) loses its links and markers, but not its counter updates, so every layer after it would be shifted. One show rule fixes it:
 
-```
+```typ
 #import "@preview/touying:0.8.1": *
 #import themes.simple: *
 #import "@preview/millefeuille:0.1.0": ocgen
@@ -414,7 +414,7 @@ Each subslide is a separate page: unnamed gaps become one layer per page, named 
 
 Create tables whose rows can be sorted ascending (`▲`) or descending (`▼`) by clicking column headers (similar to `ocgtabular` in LaTeX's `ocg-p`):
 
-```
+```typ
 #ocg-sort-table(
   ([Function], [Category], [Layers]),
   (
